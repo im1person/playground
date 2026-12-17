@@ -1,4 +1,4 @@
-const CACHE_NAME = 'url-parser-v2';
+const CACHE_NAME = 'url-parser-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './js/utils.js',
   './js/url-core.js',
   './js/youtube.js',
+  './js/social.js',
   './js/history.js',
   '../../assets/style.css',
   '../../assets/header.js',

@@ -19,6 +19,12 @@ import {
   validateTimestampInput,
   clearYouTubeTimestamp,
 } from "./js/youtube.js";
+import {
+  handleMetaSocialUrl,
+  cleanMetaSocialUrl,
+  openEncryptedShareOnce,
+  initShareResolveListeners,
+} from "./js/social.js";
 import { renderHistory, saveToHistory, clearHistory } from "./js/history.js";
 
 // --- Global UI Listeners ---
@@ -59,6 +65,7 @@ document.getElementById("clearInputBtn").addEventListener("click", () => {
   document.getElementById("pathnameContainer").innerHTML =
     '<span class="sub-text" style="font-style: italic; opacity: 0.6">Click to edit segments...</span>';
   handleYouTubeUrl();
+  handleMetaSocialUrl();
   input.focus();
 });
 
@@ -139,6 +146,31 @@ document.getElementById("ytOpenBtn").addEventListener("click", () => {
   if (url) window.open(url, "_blank");
 });
 
+// Instagram / Threads
+document
+  .getElementById("resolveMetaBtn")
+  .addEventListener("click", () => openEncryptedShareOnce());
+document
+  .getElementById("cleanMetaBtn")
+  .addEventListener("click", () => cleanMetaSocialUrl());
+document.getElementById("metaCopyBtn").addEventListener("click", () => {
+  const url = document.getElementById("generatedUrl").value;
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById("metaCopyBtn");
+    const originalText = btn.textContent;
+    const currentLocale = localStorage.getItem("playground-locale") || "en";
+    btn.textContent =
+      currentLocale === "zh-HK" || currentLocale === "zh-Hant"
+        ? "已複製!"
+        : "Copied!";
+    setTimeout(() => (btn.textContent = originalText), 2000);
+  });
+});
+document.getElementById("metaOpenBtn").addEventListener("click", () => {
+  const url = document.getElementById("generatedUrl").value;
+  if (url) window.open(url, "_blank");
+});
+
 document
   .getElementById("clearHistoryBtn")
   .addEventListener("click", clearHistory);
@@ -146,6 +178,7 @@ document
 // Listeners for internal events
 window.addEventListener("url-parsed", (e) => {
   handleYouTubeUrl();
+  handleMetaSocialUrl();
   updateClearButtonVisibility();
   if (!e.detail.silent) saveToHistory(e.detail.urlString);
   if (window.updateLocale)
@@ -155,6 +188,7 @@ window.addEventListener("url-parsed", (e) => {
 window.addEventListener("params-updated", () => {
   renderParamsTable();
   renderBulkTextarea();
+  handleMetaSocialUrl();
 });
 
 // Helper for UI logic that bridges modules
@@ -187,6 +221,7 @@ function toggleBulkEdit() {
 // Global initialization
 renderHistory();
 updateClearButtonVisibility();
+initShareResolveListeners();
 
 // Re-expose needed functions for inline event listeners if any (though best practice is to avoid them)
 // For this tool, we've moved most to addEventListener.

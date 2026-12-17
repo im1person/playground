@@ -587,6 +587,118 @@
         display: block;
       }
 
+      /* Instagram / Threads Link Cleaner */
+      #metaSocialCard {
+        background: linear-gradient(
+          135deg,
+          rgba(225, 48, 108, 0.04) 0%,
+          rgba(131, 58, 180, 0.03) 100%
+        );
+        border-left: 3px solid rgba(225, 48, 108, 0.45);
+        margin-bottom: 24px;
+      }
+
+      #metaSocialCard[data-platform="threads"] {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 0, 0, 0.04) 0%,
+          rgba(80, 80, 80, 0.03) 100%
+        );
+        border-left: 3px solid rgba(120, 120, 120, 0.5);
+      }
+
+      .light-mode #metaSocialCard {
+        background: linear-gradient(
+          135deg,
+          rgba(225, 48, 108, 0.06) 0%,
+          rgba(131, 58, 180, 0.04) 100%
+        );
+      }
+
+      .light-mode #metaSocialCard[data-platform="threads"] {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 0, 0, 0.03) 0%,
+          rgba(80, 80, 80, 0.02) 100%
+        );
+      }
+
+      #metaSocialCard .card-title {
+        color: #e1306c;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      #metaSocialCard[data-platform="threads"] .card-title {
+        color: #c8c8c8;
+      }
+
+      .light-mode #metaSocialCard[data-platform="threads"] .card-title {
+        color: #222;
+      }
+
+      #metaSocialCard .meta-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 12px;
+      }
+
+      #metaSocialCard .meta-actions .btn {
+        padding: 8px 16px;
+        height: 36px;
+        min-width: 90px;
+        box-sizing: border-box;
+      }
+
+      #cleanMetaBtn {
+        color: var(--success-color);
+        border-color: rgba(129, 201, 149, 0.3) !important;
+      }
+
+      #metaCopyBtn {
+        background: #e1306c;
+        color: white;
+      }
+
+      #metaSocialCard[data-platform="threads"] #metaCopyBtn {
+        background: #333;
+      }
+
+      #metaOpenBtn {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      #resolveMetaBtn {
+        background: #333;
+        color: white;
+      }
+
+      #metaSocialCard[data-platform="instagram"] #resolveMetaBtn {
+        background: #e1306c;
+      }
+
+      #keepImgIndexOption {
+        display: none;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        font-size: 0.85rem;
+        color: var(--sub-text);
+        cursor: pointer;
+        user-select: none;
+      }
+
+      #keepImgIndexOption input {
+        width: 16px;
+        height: 16px;
+        accent-color: #e1306c;
+        cursor: pointer;
+      }
+
       /* Mobile Responsive */
       @media (max-width: 768px) {
         .parser-grid {
@@ -1075,6 +1187,75 @@
               data-zh-Hant="請輸入有效的時間值"
             >
               Please enter valid time values
+            </div>
+          </div>
+        </div>
+
+        <!-- Instagram / Threads Link Cleaner -->
+        <div class="card" id="metaSocialCard" style="display: none" data-platform="">
+          <div class="card-header">
+            <h2
+              class="card-title"
+              id="metaSocialTitle"
+              data-en="Link Cleaner"
+              data-zh-Hant="連結清理"
+            >
+              Link Cleaner
+            </h2>
+          </div>
+          <div class="input-group">
+            <label
+              class="input-label"
+              id="metaSocialHint"
+              data-en="Detected social link — strip share / tracking params"
+              data-zh-Hant="偵測到社群連結 — 可清除分享／追蹤參數"
+              >Detected social link — strip share / tracking params</label
+            >
+            <label id="keepImgIndexOption" for="keepImgIndex">
+              <input type="checkbox" id="keepImgIndex" checked />
+              <span
+                data-en="Keep img_index (carousel slide)"
+                data-zh-Hant="保留 img_index（輪播張數）"
+                >Keep img_index (carousel slide)</span
+              >
+            </label>
+            <div class="meta-actions">
+              <button
+                id="resolveMetaBtn"
+                class="btn"
+                style="display: none"
+                data-en="Re-open if blocked"
+                data-zh-Hant="被擋再開一次"
+                title="Auto-opens on paste. Use this if the popup was blocked."
+              >
+                Re-open if blocked
+              </button>
+              <button
+                id="cleanMetaBtn"
+                class="btn btn-text"
+                style="display: none"
+                data-en="Remove Tracking"
+                data-zh-Hant="移除追蹤"
+                title="Remove igsh, igshid, xmt, utm_*, fbclid, etc. Keeps img_index by default."
+              >
+                Remove Tracking
+              </button>
+              <button
+                id="metaCopyBtn"
+                class="btn"
+                data-en="Copy Link"
+                data-zh-Hant="複製連結"
+              >
+                Copy Link
+              </button>
+              <button
+                id="metaOpenBtn"
+                class="btn"
+                data-en="Open Link"
+                data-zh-Hant="開啟連結"
+              >
+                Open Link
+              </button>
             </div>
           </div>
         </div>

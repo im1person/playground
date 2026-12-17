@@ -1,6 +1,6 @@
 # URL Parser Tool
 
-A modern, premium URL analysis and editing tool with specialized support for YouTube links.
+A modern, premium URL analysis and editing tool with specialized support for YouTube, Instagram, and Threads links.
 
 ## ✨ Features
 
@@ -14,6 +14,11 @@ A modern, premium URL analysis and editing tool with specialized support for You
   - **Digital Timestamp Picker**: Clock-style interface (HH:MM:SS) to add precise start times.
   - **Link Cleaner**: Remove privacy-invasive tracking parameters (like `si`, `feature`, `pp`) with one click.
   - **Preview Mode**: Instant "Open Link" button to verify your changes.
+- **📸 Instagram & Threads Cleaner**:
+  - Auto-detects `instagram.com` / `instagr.am` and `threads.net` / `threads.com` links.
+  - One-click removal of share/tracking params (`igsh`, `igshid`, `xmt`, `fbclid`, `utm_*`, etc.).
+  - Keeps Instagram `img_index` by default (optional checkbox).
+  - Encrypted `/share/TOKEN` links (lazy): auto-opens once → copy redirected URL → return to auto-paste & clean.
 - **📜 Local History**: Automatically saves your last 10 parsed URLs. Includes quick-re-parse and single-item deletion.
 - **📱 PWA Ready (Offline & Installable)**: Install it as a standalone app on your desktop or mobile. Works even without an internet connection!
 - **⚡ One-Click Actions**: Dedicated Copy, Paste, and Clear buttons integrated directly into relevant sections.
